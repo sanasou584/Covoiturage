@@ -1,0 +1,56 @@
+{# templates/conducteur/layout.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="sidebar">
+        <div class="logo-details"></div>
+        <ul class="nav-links">
+            <li><a href="{{ path('conducteur_trajet_ajouter') }}" class="active">
+                    <i class='bx bx-grid-alt'></i><span class="links_name">Ajouter un trajet</span></a></li>
+
+            <li><a href="{{ path('conducteur_dashboard') }}">
+                    <i class='bx bx-box'></i><span class="links_name">Mes trajets</span></a></li>
+
+            <li><a href="{{ path('conducteur_trajet_reservations', {'id': 1}) }}">
+                    <i class='bx bx-book-alt'></i><span class="links_name">Mes réservations</span></a></li>
+
+            <li class="log_out">
+                {# <a href="{{ path('app_logout') }}"><i class='bx bx-log-out'></i> #}
+                    <span class="links_name">Déconnexion</span></a>
+            </li>
+        </ul>
+    </div>
+
+    <section class="home-section">
+        <nav>
+            <div class="sidebar-button">
+                <i class="bx bx-menu sidebarBtn"></i>
+                <span class="dashboard">Espace Conducteur</span>
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="Recherche..." />
+                <i class="bx bx-search"></i>
+            </div>
+            <div class="profile-details">
+                {#<span class="admin_name">Bonjour {{ app.user.nom }} {{ app.user.prenom }}</span>  #}
+            </div>
+        </nav>
+
+        <div class="home-content">
+            {% block conducteur_content %}
+                <!-- Ici viendra le contenu spécifique (liste, formulaire, réservations...) -->
+            {% endblock %}
+        </div>
+    </section>
+
+    <script>
+        let sidebar = document.querySelector(".sidebar");
+        let sidebarBtn = document.querySelector(".sidebarBtn");
+        sidebarBtn.onclick = function () {
+            sidebar.classList.toggle("active");
+            if (sidebar.classList.contains("active")) {
+                sidebarBtn.classList.replace("bx-menu", "bx-menu-alt-right");
+            } else sidebarBtn.classList.replace("bx-menu-alt-right", "bx-menu");
+        };
+    </script>
+{% endblock %}

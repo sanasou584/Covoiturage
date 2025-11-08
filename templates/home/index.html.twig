@@ -1,0 +1,328 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Covoiturage - Trouvez votre trajet{% endblock %}
+
+{% block body %}
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ----- NAVBAR ----- */
+        .navbar-custom {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            z-index: 10;
+        }
+
+        .navbar-custom .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .navbar-custom .logo span {
+            color: #FFD43B;
+        }
+
+        .navbar-custom .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            position: relative;
+        }
+
+        /* ---- Bouton Publier un trajet ---- */
+        .btn-publier {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: #007bff;
+            border-radius: 50px;
+            border: none;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-publier i {
+            font-size: 18px;
+        }
+
+        .btn-publier:hover {
+            background: #FFD43B;
+            color: #1a1a1a;
+        }
+
+        /* ---- Menu utilisateur ---- */
+        .dropdown {
+            position: relative;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #e9f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #007bff;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .user-avatar:hover {
+            background: #fff;
+            color: #007bff;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 55px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            min-width: 190px;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 16px;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.2s;
+            font-weight: 500;
+        }
+
+        .dropdown-menu a:hover {
+            background: #f5f6f8;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ----- HERO SECTION ----- */
+        .hero-section {
+            position: relative;
+            background: #007bff;
+            color: white;
+            min-height: 82vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            text-align: left;
+            padding: 56px 20px 0;
+            overflow: hidden;
+        }
+
+        /* ✅ Vague identique à Kombo */
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 260px;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'><path fill='%23ffffff' fill-opacity='1' d='M0,192 C240,280 480,320 720,300 C960,280 1200,200 1440,240 L1440,320 L0,320 Z'></path></svg>");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: bottom;
+        }
+
+        /* ----- FORMULAIRE ----- */
+        .search-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 30px 35px;
+            width: 480px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            z-index: 5;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .form-group i {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            color: #007bff;
+            font-size: 18px;
+        }
+
+        .form-control,
+        .form-select {
+            padding-left: 40px;
+            height: 50px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            box-shadow: none;
+        }
+
+        .btn-search {
+            background-color: #FFD43B;
+            color: #1d1d1d;
+            font-weight: 600;
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 12px;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn-search:hover {
+            background-color: #ffcc00;
+        }
+
+        /* ----- HERO TEXT ----- */
+        .hero-text {
+            color: #fff;
+            max-width: 480px;
+            margin-left: 80px;
+            z-index: 5;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* ----- PARTENAIRES ----- */
+        .partners {
+            background: #fff;
+            padding: 2rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .partners img {
+            height: 40px;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+
+        .partners img:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+    </style>
+
+    <!-- HEADER -->
+    <header class="navbar-custom">
+        <div class="logo">Covoiturage<span>.TN</span></div>
+
+        <div class="nav-actions">
+            <!-- Bouton Publier trajet -->
+            <a href="{{ path('conducteur_dashboard') }}" class="btn-publier">
+                <i class="bi bi-plus-circle"></i> Publier un trajet
+            </a>
+
+            <!-- Menu utilisateur -->
+            <div class="dropdown">
+                <div class="user-menu" onclick="toggleMenu()">
+                    <div class="user-avatar"><i class="bi bi-person"></i></div>
+                    <i class="bi bi-caret-down-fill"></i>
+                </div>
+
+                <div class="dropdown-menu" id="userMenu">
+                    <a href="{# {{ path('passager_login') }} #}">Se connecter</a>
+                    <a href="{#{{ path('passager_register') }}  #}">S'inscrire</a>
+                    <a href="{#{{ path('passager_reservations') }}  #}">Mes réservations</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="search-card">
+            <form method="get" action="{{ path('app_home') }}">
+                <div class="form-group">
+                    <i class="bi bi-geo-alt"></i>
+                    <input type="text" name="origin" class="form-control" placeholder="Ville de départ" value="{{ origin }}">
+                </div>
+                <div class="form-group">
+                    <i class="bi bi-geo"></i>
+                    <input type="text" name="destination" class="form-control" placeholder="Ville d'arrivée" value="{{ destination }}">
+                </div>
+                <div class="form-group position-relative">
+                    <i class="bi bi-calendar-event"></i>
+                    <input type="date" name="date" class="form-control" value="{{ date }}">
+                </div>
+                <div class="form-group">
+                    <i class="bi bi-person"></i>
+                    <select class="form-select">
+                        <option>1 passager</option>
+                        <option>2 passagers</option>
+                        <option>3 passagers</option>
+                        <option>4 passagers</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-search">Rechercher</button>
+            </form>
+        </div>
+
+        <div class="hero-text">
+            <h1>Partagez vos trajets<br>à travers toute la Tunisie</h1>
+        </div>
+    </section>
+
+    <!-- PARTENAIRES -->
+    <section class="partners">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/SNCF_logo.svg" alt="SNCF">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Flixbus_logo_2017.svg" alt="Flixbus">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Air_France_Logo.svg" alt="AirFrance">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/BlaBlaCar_logo.svg" alt="BlaBlaCar">
+    </section>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById("userMenu");
+            menu.classList.toggle("show");
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.dropdown')) {
+                    menu.classList.remove('show');
+                }
+            });
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'conducteur/layout.html.twig' %}
+
+{% block conducteur_content %}
+    <div class="container mt-4">
+        <h2 class="mb-4 fw-bold text-primary">Mes trajets</h2>
+
+        {% if trajets is not empty %}
+            <table class="table table-hover table-bordered align-middle shadow-sm">
+                <thead class="table-light">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Départ</th>
+                    <th scope="col">Destination</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Places</th>
+                    <th scope="col">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for trajet in trajets %}
+                    <tr>
+                        <th scope="row">{{ loop.index }}</th>
+                        <td>{{ trajet.originName }}</td>
+                        <td>{{ trajet.destinationName }}</td>
+                        <td>{{ trajet.dateDepart|date('d/m/Y H:i') }}</td>
+                        <td>{{ trajet.placesRestantes }}/{{ trajet.nbrPlace }}</td>
+                        <td>
+
+                            <a href="{{ path('conducteur_trajet_modifier', {'id': trajet.id}) }}"
+                               class="btn btn-warning btn-sm text-dark  me-2">
+                                <i class="bi bi-pencil-square"></i> Modifier
+                            </a>
+                            <form method="post" action="{{ path('conducteur_trajet_supprimer', {'id': trajet.id}) }}" style="display:inline;"
+                                  onsubmit="return confirm('Voulez-vous vraiment supprimer ce trajet ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ trajet.id) }}">
+                                <button class="btn btn-danger btn-sm">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </button>
+                            </form>
+
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="alert alert-info mt-3 text-center">
+                Aucun trajet n’a encore été ajouté.
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

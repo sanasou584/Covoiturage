@@ -1,0 +1,48 @@
+{% extends 'conducteur/layout.html.twig' %}
+
+{% block conducteur_content %}
+    <h2>Ajouter un nouveau trajet</h2>
+
+    <div class="form-container">
+        {{ form_start(form) }}
+        <div class="form-group">
+            {{ form_label(form.originName) }}
+            {{ form_widget(form.originName, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.destinationName) }}
+            {{ form_widget(form.destinationName, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.dateDepart) }}
+            {{ form_widget(form.dateDepart, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.nbrPlace) }}
+            {{ form_widget(form.nbrPlace, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.prix) }}
+            {{ form_widget(form.prix, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.places_restantes) }}
+            {{ form_widget(form.places_restantes, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.status) }}
+            {{ form_widget(form.status, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_widget(form.submit) }}
+        </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
